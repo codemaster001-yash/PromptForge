@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PromptForge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div id="app-container">
+        <!-- Sidebar -->
+        <aside id="sidebar">
+            <div class="sidebar-top">
+                <a href="#" id="home-logo-link" class="logo">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.4 3.6L12 1.2L9.6 3.6L12 6L14.4 3.6Z" fill="#00aaff"/><path d="M12 22.8L9.6 20.4L12 18L14.4 20.4L12 22.8Z" fill="#00aaff"/><path d="M3.6 14.4L1.2 12L3.6 9.6L6 12L3.6 14.4Z" fill="#00aaff"/><path d="M20.4 14.4L18 12L20.4 9.6L22.8 12L20.4 14.4Z" fill="#00aaff"/><path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" stroke="#E0E0E0" stroke-width="2"/></svg>
+                    <h1>PromptForge</h1>
+                </a>
+                <div class="navigation-group">
+                    <h2 class="collapsible-trigger"><span>Workspace</span><svg class="chevron" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M7.646 4.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1-.708.708L8 5.707l-5.646 5.647a.5.5 0 0 1-.708-.708l6-6z" transform="rotate(90 8 8)"/></svg></h2>
+                    <ul id="works-list-nav"></ul>
+                </div>
+                <div class="navigation-group">
+                    <h2 class="collapsible-trigger"><span>Workflows</span><svg class="chevron" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M7.646 4.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1-.708.708L8 5.707l-5.646 5.647a.5.5 0 0 1-.708-.708l6-6z" transform="rotate(90 8 8)"/></svg></h2>
+                    <ul id="workflows-list-nav"></ul>
+                     <button id="add-workflow-btn" class="sidebar-btn-secondary">+ New Workflow</button>
+                </div>
+            </div>
+            <div class="sidebar-bottom">
+                 <button id="add-work-btn" class="sidebar-btn">+ New Workspace</button>
+                 <button id="settings-btn" class="settings-btn" title="Settings">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M9.405 1.05c-.413-1.4-2.397-1.4-2.81 0l-.1.34a1.464 1.464 0 0 1-2.105.872l-.31-.17c-1.283-.698-2.686.705-1.987 1.987l.169.311a1.464 1.464 0 0 1-.872 2.105l-.34.1c-1.4.413-1.4 2.397 0 2.81l.34.1a1.464 1.464 0 0 1 .872 2.105l-.17.31c-.698 1.283.705 2.686 1.987 1.987l.311-.169a1.464 1.464 0 0 1 2.105.872l.1.34c.413 1.4 2.397 1.4 2.81 0l.1-.34a1.464 1.464 0 0 1 2.105-.872l.31.17c1.283.698 2.686-.705-1.987-1.987l-.169-.311a1.464 1.464 0 0 1 .872-2.105l.34-.1c1.4-.413-1.4-2.397 0-2.81l-.34-.1a1.464 1.464 0 0 1-.872-2.105l.17-.31c.698-1.283-.705-2.686-1.987-1.987l-.311.169a1.464 1.464 0 0 1-2.105-.872l-.1-.34zM8 10.93a2.929 2.929 0 1 1 0-5.86 2.929 2.929 0 0 1 0 5.858z"/></svg>
+                    <span>Settings</span>
+                 </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main id="main-content">
+            <button id="quit-app-btn" title="Quit Application">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="20" height="20">
+        <g id="SVGRepo_iconCarrier">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12ZM8.96963 8.96965C9.26252 8.67676 9.73739 8.67676 10.0303 8.96965L12 10.9393L13.9696 8.96967C14.2625 8.67678 14.7374 8.67678 15.0303 8.96967C15.3232 9.26256 15.3232 9.73744 15.0303 10.0303L13.0606 12L15.0303 13.9696C15.3232 14.2625 15.3232 14.7374 15.0303 15.0303C14.7374 15.3232 14.2625 15.3232 13.9696 15.0303L12 13.0607L10.0303 15.0303C9.73742 15.3232 9.26254 15.3232 8.96965 15.0303C8.67676 14.7374 8.67676 14.2625 8.96965 13.9697L10.9393 12L8.96963 10.0303C8.67673 9.73742 8.67673 9.26254 8.96963 8.96965Z" fill="currentColor"></path>
+        </g>
+    </svg>
+            </button>
+
+            <div id="welcome-view" class="view active-view">
+                <div class="card text-center">
+                    <h2>Welcome to PromptForge</h2>
+                    <p>Select a workspace or workflow from the sidebar to begin.</p>
+                </div>
+            </div>
+
+            <div id="template-list-view" class="view">
+                <div class="view-header">
+                    <button id="create-new-template-btn" class="btn-primary">+ Create Template</button>
+                    <div class="filter-container"><input type="search" id="tag-search-input" placeholder="Filter by name or #tag..."></div>
+                    <h2 id="work-title-display"></h2>
+                </div>
+                <div id="templates-container"></div>
+            </div>
+
+            <div id="template-editor-view" class="view">
+                <div class="view-header"><h2 id="editor-title"></h2></div>
+                <form id="template-form" class="card">
+                    <input type="hidden" id="template-id-input">
+                    <div class="form-group"><label for="template-name">Template Name</label><input type="text" id="template-name" required></div>
+                    <br><div class="form-group"><label for="tag-input-container">Tags</label><div id="tag-input-container"></div><p class="label-description">Type a tag and press Enter to add it. Click the '×' to remove.</p></div>
+                    <br><div class="form-group"><label for="template-content">Template Content</label><p class="label-description">Use `{variables}`. Type `/` to see available variables.</p><div class="autocomplete-wrapper"><textarea id="template-content" rows="8" required></textarea><div id="variable-autocomplete-popup" class="autocomplete-popup"></div></div></div>
+                    <br><div class="form-group"><label>Variables</label><div id="variables-list"></div><button type="button" id="add-variable-btn" class="btn-secondary">+ Add Variable</button></div>
+                    <div class="form-actions"><button type="button" id="cancel-edit-btn" class="btn-secondary">Cancel</button><button type="submit" class="btn-primary">Save Template</button></div>
+                </form>
+            </div>
+
+            <div id="template-generator-view" class="view">
+                 <div class="view-header"><button id="back-to-templates-btn" class="back-button">← Back to Templates</button><button id="download-template-btn" class="btn-secondary" title="Download as JSON"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/><path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/></svg><span>Download</span></button></div>
+                <div class="card">
+                    <h2 id="generator-template-name"></h2>
+                    <div id="collapsible-template" class="collapsible"><div class="collapsible-header"><h3>Base Template</h3><span class="toggle-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M7.646 4.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1-.708.708L8 5.707l-5.646 5.647a.5.5 0 0 1-.708-.708l6-6z" transform="rotate(90 8 8)"/></svg></span></div><div class="collapsible-content"><p id="generator-template-text"></p></div></div>
+                    <form id="variable-input-form"></form>
+                </div>
+                <div id="final-prompt-container" class="card" style="display: none;">
+                    <h3>Final Prompt</h3>
+                    <div class="output-area"><textarea id="final-prompt-output" readonly></textarea><button class="copy-btn" data-clipboard-target="#final-prompt-output">Copy</button></div>
+                    <div class="form-actions"><button id="enhance-btn" class="btn-accent" disabled>Enhance with AI</button><button id="run-btn" class="btn-primary" disabled>Run Prompt</button></div>
+                </div>
+                <div id="run-response-container" class="card" style="display: none;">
+                    <div class="response-header"><h3>AI Response</h3></div>
+                    <div id="run-response-output" class="markdown-body"></div>
+                </div>
+                 <div id="enhanced-prompt-container" class="card" style="display: none;">
+                    <h3>Enhanced Prompt</h3>
+                    <div class="output-area"><textarea id="enhanced-prompt-output" readonly></textarea><button class="copy-btn" data-clipboard-target="#enhanced-prompt-output">Copy</button></div>
+                </div>
+            </div>
+
+            <div id="settings-view" class="view">
+                <div class="view-header"><h2>Settings</h2></div>
+                <div class="card">
+                    <form id="settings-form">
+                        <h3>API Configuration</h3>
+                        <p class="label-description">Manage your connection to external AI services.</p>
+                        <div class="form-group"><label for="api-key-input">Gemini API Key</label><input type="text" id="api-key-input" placeholder="Enter your key and press Save"><p class="label-description">Your key is securely stored locally on this computer and is not shared anywhere.</p></div>
+                        <div class="form-actions"><button type="submit" class="btn-primary">Save Settings</button></div>
+                    </form>
+                </div>
+            </div>
+            
+            <div id="workflow-editor-view" class="view">
+                <div class="view-header">
+                    <div class="form-actions"><button id="save-workflow-btn" class="btn-primary">Save Workflow</button></div>
+                    <h2 id="workflow-title-display"></h2>
+                </div>
+                <div id="workflow-editor-container">
+                    <aside id="workflow-template-library">
+                        <h3>Template Library</h3>
+                        <input type="search" id="workflow-library-search" placeholder="Search templates...">
+                        <div id="workflow-library-list"></div>
+                    </aside>
+                    <div id="workflow-canvas-container">
+                        <div id="workflow-canvas"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <div id="toast-notification"></div>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
